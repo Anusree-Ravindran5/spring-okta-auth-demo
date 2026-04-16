@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Okta Auth App</title>
+</head>
+<body>
+    <h1>My Application</h1>
+
+    <div th:if="${isLoggedIn}">
+        <p>Welcome back, <strong th:text="${name}">User</strong>!</p>
+        
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Logout and Exit Okta</button>
+        </form>
+    </div>
+
+    <div th:unless="${isLoggedIn}">
+        <p>You are not logged in.</p>
+        <a th:href="@{/oauth2/authorization/okta}">Login with Okta</a>
+    </div>
+</body>
+</html>
