@@ -1,20 +1,38 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <title>Okta Auth App</title>
+    <style>
+        .box { border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .admin-link { color: rgb(4, 2, 14); font-weight: bold; }
+         .user-link { color: rgb(4, 2, 14); font-weight: bold; }
+    </style>
 </head>
 <body>
     <h1>My Application</h1>
 
-    <div th:if="${isLoggedIn}">
+    <div th:if="${isLoggedIn}" class="box">
         <p>Welcome back, <strong th:text="${name}">User</strong>!</p>
         
+        <nav>
+            <ul>
+                <li sec:authorize="hasAuthority('ROLE_ADMIN')">
+                    <a th:href="@{/admin-only}" class="admin-link">Access Admin Portal</a>
+                </li>
+                
+                <li sec:authorize="hasAuthority('ROLE_USER')">
+                    <a th:href="@{/user-only}">Access User Dashboard</a>
+                </li>
+            </ul>
+        </nav>
+
         <form th:action="@{/logout}" method="post">
             <button type="submit">Logout and Exit Okta</button>
         </form>
     </div>
 
-    <div th:unless="${isLoggedIn}">
+    <div th:unless="${isLoggedIn}" class="box">
         <p>You are not logged in.</p>
         <a th:href="@{/oauth2/authorization/okta}">Login with Okta</a>
     </div>
